@@ -5,6 +5,7 @@ import { IProduct } from './product';
 import { ProductService } from './product.service';
 
 @Component({
+  standalone: false,
   templateUrl: './product-detail.component.html',
   styleUrls: ['./product-detail.component.css']
 })

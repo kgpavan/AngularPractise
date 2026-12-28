@@ -1,15 +1,16 @@
 import { Component } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'pm-root',
   template: `
     <div>
-        <nav class='navbar navbar-default'>
+        <nav class='navbar navbar-expand-lg navbar-light bg-light'>
             <div class='container-fluid'>
                 <a class='navbar-brand'>{{pageTitle}}</a>
-                <ul class='nav navbar-nav'>
-                    <li><a [routerLink]="['/welcome']">Home</a></li>
-                    <li><a [routerLink]="['/products']">Product List</a></li>
+                <ul class='navbar-nav'>
+                    <li class='nav-item'><a class='nav-link' [routerLink]="['/welcome']">Home</a></li>
+                    <li class='nav-item'><a class='nav-link' [routerLink]="['/products']">Product List</a></li>
                 </ul>
             </div>
         </nav>

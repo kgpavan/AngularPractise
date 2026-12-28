@@ -1,12 +1,14 @@
-<div class="crop" 
+<div class="crop"
     [style.width.px]="starWidth"
-    [title]="rating"
-    (click) = "onClick()" >
+    [title]="'Rating ' + rating + ' out of 5'"
+    [attr.aria-label]="'Rating ' + rating + ' out of 5'"
+    role="img"
+    (click)="onClick()">
     <div style="width: 86px">
-        <span class="glyphicon glyphicon-star"></span>
-        <span class="glyphicon glyphicon-star"></span>
-        <span class="glyphicon glyphicon-star"></span>
-        <span class="glyphicon glyphicon-star"></span>
-        <span class="glyphicon glyphicon-star"></span>
+        <span class="text-warning" aria-hidden="true">★</span>
+        <span class="text-warning" aria-hidden="true">★</span>
+        <span class="text-warning" aria-hidden="true">★</span>
+        <span class="text-warning" aria-hidden="true">★</span>
+        <span class="text-warning" aria-hidden="true">★</span>
     </div>
 </div>

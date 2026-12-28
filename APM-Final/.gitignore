@@ -4,6 +4,9 @@
 /dist
 /tmp
 /out-tsc
+/.angular
+/test-results
+/playwright-report
 
 # dependencies
 /node_modules

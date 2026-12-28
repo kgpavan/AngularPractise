@@ -1,6 +1,7 @@
 import { Component, OnChanges, Input, EventEmitter, Output } from '@angular/core';
 
 @Component({
+    standalone: false,
     selector: 'pm-star',
     templateUrl: './star.component.html',
     styleUrls: ['./star.component.css']

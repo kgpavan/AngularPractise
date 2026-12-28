@@ -1,7 +1,7 @@
 import { Component, OnChanges, Input, Output, EventEmitter } from "@angular/core";
-//import { EventEmitter } from "protractor";
 
 @Component({
+    standalone: false,
     selector:'pm-star',
     templateUrl:'./star.component.html',
     styleUrls:['./star.component.css']

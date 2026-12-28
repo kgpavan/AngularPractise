@@ -1,14 +1,8 @@
+import { expect, test } from '@playwright/test';
 import { APMPage } from './app.po';
 
-describe('apm App', () => {
-  let page: APMPage;
-
-  beforeEach(() => {
-    page = new APMPage();
-  });
-
-  it('should display welcome message', () => {
-    page.navigateTo();
-    expect(page.getParagraphText()).toEqual('Welcome to Angular: Getting Started!!');
-  });
+test('displays the application title', async ({ page }) => {
+  const app = new APMPage(page);
+  await app.navigateTo();
+  await expect(await app.getApplicationTitle()).toBe('ACME Product Management');
 });

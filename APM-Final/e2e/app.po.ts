@@ -1,11 +1,13 @@
-import { browser, by, element } from 'protractor';
+import { Page } from '@playwright/test';
 
 export class APMPage {
-  navigateTo() {
-    return browser.get('/');
+  constructor(private readonly page: Page) {}
+
+  navigateTo(): Promise<unknown> {
+    return this.page.goto('/');
   }
 
-  getParagraphText() {
-    return element(by.css('pm-root h1')).getText();
+  getApplicationTitle(): Promise<string> {
+    return this.page.locator('.navbar-brand').innerText();
   }
 }
