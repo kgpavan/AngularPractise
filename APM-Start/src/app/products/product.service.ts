@@ -1,12 +1,8 @@
 import {Injectable} from '@angular/core';
 import {Iproduct} from './product';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
-import {Observable} from 'rxjs/Observable';
-import 'rxjs/add/operator/catch';
-import 'rxjs/add/operator/do';
-//import { Iroduct } from './product';
-import 'rxjs/add/operator/map';
-
+import {Observable, throwError} from 'rxjs';
+import {catchError, map, tap} from 'rxjs/operators';
 
 @Injectable()
 export class ProductService{
@@ -16,16 +12,17 @@ export class ProductService{
 
     getProducts(): Observable<Iproduct[]>{
         return this._http.get<Iproduct[]>(this._productUrl)
-        .do(data => console.log('All: '+ JSON.stringify(data)))
-        .catch(this.handleError);
+            .pipe(
+                tap(data => console.log('All: ' + JSON.stringify(data))),
+                catchError(this.handleError)
+            );
     }
     getProduct(id: number): Observable<Iproduct> {
         return this.getProducts()
-            .map((products: Iproduct[]) => products.find(p => p.productId === id));
+            .pipe(map((products: Iproduct[]) => products.find(p => p.productId === id)));
     }
-    private handleError(err: HttpErrorResponse){
-        console.log(err.message);
-        return Observable.throw(err.message);
-
+    private handleError(err: HttpErrorResponse): Observable<never> {
+        console.error(err.message);
+        return throwError(() => err.message);
     }
 }

@@ -2,6 +2,7 @@ import { Component,OnInit, Pipe } from '@angular/core';
 import { Iproduct} from './product';
 import { ProductService } from './product.service';
 @Component({
+    standalone: false,
     selector:'pm-products',
     templateUrl: './product-list.component.html',
     styleUrls:['./product-list.component.css']  

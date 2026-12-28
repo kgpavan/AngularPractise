@@ -5,6 +5,7 @@ import {Router} from '@angular/router';
 import { ProductService } from './product.service';
 
 @Component({
+  standalone: false,
 //  selector: 'pm-product-detail',
   templateUrl: './product-detail.component.html',
   styleUrls: ['./product-detail.component.css']
